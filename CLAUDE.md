@@ -31,3 +31,6 @@ Follow latest React Router patterns - React Router Framework mode [Latest versio
 - Use latest tags
 - Implement client-side data fetching for ISR
 
+## Mock CMS Data
+
+The mock CMS serves content for "WebSpeed Pro", a fictional web performance optimization company. Homepage data includes structured fields (no HTML): company info, services, performance metrics, benefits, technologies, and business stats.

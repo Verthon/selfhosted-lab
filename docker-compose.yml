@@ -1,0 +1,28 @@
+services:
+  cms-mock:
+    build:
+      context: ./infra/cms-mock
+      dockerfile: Dockerfile
+    container_name: cms-mock
+    ports:
+      - "${CMS_MOCK_PORT}:${CMS_MOCK_INTERNAL_PORT}"
+    networks:
+      - app-network
+    restart: unless-stopped
+
+  nginx:
+    image: nginx:1.29.2-alpine
+    container_name: nginx
+    ports:
+      - "${NGINX_PORT}:${NGINX_INTERNAL_PORT}"
+    volumes:
+      - ./infra/nginx/nginx.conf:/etc/nginx/nginx.conf:ro
+    depends_on:
+      - cms-mock
+    networks:
+      - app-network
+    restart: unless-stopped
+
+networks:
+  app-network:
+    driver: bridge

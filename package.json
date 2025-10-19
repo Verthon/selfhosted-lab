@@ -5,7 +5,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpm -r --parallel --filter ./infra/cms-mock --filter ./apps/react-router run dev",
+    "start": ""
   },
   "keywords": [],
   "author": "",
