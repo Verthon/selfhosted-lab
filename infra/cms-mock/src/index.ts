@@ -1,6 +1,7 @@
 import { serve } from "@hono/node-server";
 import { Hono } from "hono";
 import { getHomepageData } from "./services/homepage.service.js";
+import { getCaseStudiesList, getCaseStudyBySlug } from "./services/case-studies.service.js";
 
 const app = new Hono();
 
@@ -18,6 +19,21 @@ app.get("/api/health", (c) => {
 
 app.get("/api/homepage", (c) => {
   return c.json(getHomepageData());
+});
+
+app.get("/api/case-studies", (c) => {
+  return c.json(getCaseStudiesList());
+});
+
+app.get("/api/case-studies/:slug", (c) => {
+  const slug = c.req.param("slug");
+  const caseStudy = getCaseStudyBySlug(slug);
+
+  if (!caseStudy) {
+    return c.json({ error: "Case study not found" }, 404);
+  }
+
+  return c.json(caseStudy);
 });
 
 app.post("/webhook", async (c) => {

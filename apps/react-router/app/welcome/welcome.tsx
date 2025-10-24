@@ -1,4 +1,5 @@
 import type { Homepage } from "../homepage/models";
+import { Link } from "react-router";
 
 interface WelcomeProps {
   homepage: Homepage;
@@ -74,7 +75,28 @@ export function Welcome({ homepage }: WelcomeProps) {
           </p>
         </section>
 
-        <section>
+        <section className="mb-8">
+          <h3 className="text-xl font-semibold mb-3">Featured Case Studies</h3>
+          <div className="space-y-2 mb-4">
+            <Link
+              to="/case-studies/eternal-scream-festival-ticket-meltdown"
+              className="block p-3 bg-gray-100 rounded hover:bg-gray-200 transition-colors"
+            >
+              <span className="font-semibold">🤘 Festival Ticket Chaos:</span> 50,000 Metalheads, 8 Minutes, Zero Downtime
+            </Link>
+            <Link
+              to="/case-studies/iron-destiny-streaming-apocalypse"
+              className="block p-3 bg-gray-100 rounded hover:bg-gray-200 transition-colors"
+            >
+              <span className="font-semibold">🎸 4K Metal Streaming:</span> 500K Concurrent Streams Without Melting Servers
+            </Link>
+          </div>
+          <Link
+            to="/case-studies"
+            className="inline-block px-6 py-3 bg-green-600 text-white rounded hover:bg-green-700 mr-4"
+          >
+            View All Case Studies →
+          </Link>
           <button className="px-6 py-3 bg-blue-600 text-white rounded hover:bg-blue-700">
             {homepage.ctaText}
           </button>
