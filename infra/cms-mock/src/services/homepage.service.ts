@@ -1,3 +1,5 @@
+import db from '../db/init.js';
+
 export interface HomepageData {
   jsonapi: {
     version: string;
@@ -45,8 +47,13 @@ export interface HomepageData {
 }
 
 export const getHomepageData = (): HomepageData => {
-  const id = "a1b2c3d4-e5f6-7890-abcd-ef1234567890";
-
+  const stmt = db.prepare('SELECT * FROM homepage LIMIT 1');
+  const row = stmt.get();
+  
+  if (!row) {
+    throw new Error('Homepage data not found');
+  }
+  
   return {
     jsonapi: {
       version: "1.0",
@@ -60,53 +67,31 @@ export const getHomepageData = (): HomepageData => {
     },
     data: {
       type: "node--page",
-      id,
+      id: row.id as string,
       attributes: {
-        title: "WebSpeed Pro - Web Performance Optimization Experts",
-        headline: "Transform Your Web App Performance",
-        description: "We help companies deliver lightning-fast web applications through advanced caching strategies, SSR optimization, and performance engineering.",
-        coreServices: [
-          "Server-Side Rendering (SSR) Implementation",
-          "Static Site Generation (SSG) Setup",
-          "Incremental Static Regeneration (ISR)",
-          "Nginx Caching Architecture",
-          "CDN Configuration & Optimization",
-          "Performance Audits & Consulting"
-        ],
-        performanceMetrics: {
-          averageSpeedImprovement: "73%",
-          clientsSatisfactionRate: "98%",
-          averageLoadTimeReduction: "2.4s"
-        },
-        keyBenefits: [
-          "Reduced server costs through intelligent caching",
-          "Improved user experience with faster load times",
-          "Better SEO rankings from performance gains",
-          "Scalable architecture for growing traffic"
-        ],
-        technologiesUsed: [
-          "React Router",
-          "Astro",
-          "TanStack Start",
-          "Nginx",
-          "Docker"
-        ],
-        yearsInBusiness: 8,
-        projectsCompleted: 247,
-        ctaText: "Start Optimizing Your Web Performance Today",
-        created: "2025-01-15T10:00:00Z",
-        changed: new Date().toISOString(),
-        status: true
+        title: row.title as string,
+        headline: row.headline as string,
+        description: row.description as string,
+        coreServices: JSON.parse(row.core_services as string),
+        performanceMetrics: JSON.parse(row.performance_metrics as string),
+        keyBenefits: JSON.parse(row.key_benefits as string),
+        technologiesUsed: JSON.parse(row.technologies_used as string),
+        yearsInBusiness: row.years_in_business as number,
+        projectsCompleted: row.projects_completed as number,
+        ctaText: row.cta_text as string,
+        created: row.created as string,
+        changed: row.changed as string,
+        status: Boolean(row.status)
       },
       links: {
         self: {
-          href: `/jsonapi/node/page/${id}`
+          href: `/jsonapi/node/page/${row.id}`
         }
       }
     },
     links: {
       self: {
-        href: `/jsonapi/node/page/${id}`
+        href: `/jsonapi/node/page/${row.id}`
       }
     }
   };
