@@ -6,7 +6,7 @@ Testing server load reduction with nginx cache + Framework SSR.
 
 ### Containers
 
-This project uses 3 Docker containers:
+This project uses 4 Docker containers:
 
 1. **cms-mock** - Mock CMS API (Hono) serving JSON:API content
    - Port: `8080` (host) → `3000` (container)
@@ -16,6 +16,9 @@ This project uses 3 Docker containers:
 
 3. **nginx** - Reverse proxy with HTTP caching
    - Port: `80` (host) → `80` (container)
+
+4. **k6** - Load and stress testing tool for nginx performance testing
+   - Used for measuring cache efficiency and server load
 
 ### Running with Docker
 
@@ -70,4 +73,13 @@ docker-compose down
 
 ```bash
 docker-compose down -v
+```
+
+#### Run stress tests
+
+- make sure the containers are running
+- run the stress tests
+
+```shell
+docker compose run --rm load-tests run /scripts/main.js
 ```
